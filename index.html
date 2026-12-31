@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ru">
+	<head>
+		<meta charset="utf-8" />
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1, viewport-fit=cover"
+		/>
+		<meta name="theme-color" content="#10172b" />
+		<title>Там, где заканчивается расстояние</title>
+		<link rel="stylesheet" href="style.css" />
+	</head>
+	<body>
+		<div class="snow" aria-hidden="true"></div>
+		<header class="topbar">
+			<span class="book-mark">✦</span>
+			<span>Сказка для Луны</span>
+			<button
+				id="soundToggle"
+				class="sound-button"
+				aria-label="Включить или выключить музыку"
+			>
+				♫ <span>Музыка</span>
+			</button>
+		</header>
+
+		<main class="book" id="app">
+			<section class="scene active" id="intro">
+				<div class="eyebrow">ОДНАЖДЫ, В НОВОГОДНЮЮ НОЧЬ</div>
+				<div
+					class="envelope"
+					id="envelope"
+					role="button"
+					tabindex="0"
+					aria-label="Открыть письмо"
+				>
+					<div class="seal">♥</div>
+					<div class="envelope-label">Для моей дорогой Луны</div>
+					<div class="envelope-hint">Нажми, чтобы открыть</div>
+				</div>
+				<h1>Там, где заканчивается расстояние</h1>
+				<p class="lead">
+					Моя дорогая Луна, я приготовил для тебя маленькое
+					путешествие. Оно начинается здесь — с письма от меня.
+				</p>
+				<button class="primary" id="beginBtn">
+					Открыть моё письмо <span>→</span>
+				</button>
+				<p class="signature">
+					С любовью, от того, кто очень хочет быть рядом.
+				</p>
+			</section>
+
+			<section class="scene" id="forest">
+				<div class="chapter">ГЛАВА I · ЛЕС ОГОНЬКОВ</div>
+				<h2>Три огонька для тебя</h2>
+				<p>
+					Лес укрылся снегом, а на тропинке погасли фонари. Найди три
+					маленькие звезды — и дорога снова станет видна.
+				</p>
+				<div class="forest-art">
+					<span class="pine pine-a">♠</span
+					><span class="pine pine-b">♠</span
+					><span class="pine pine-c">♠</span>
+					<button
+						class="firefly f1"
+						data-message="Я люблю твою улыбку. Даже на расстоянии я умею вспоминать её так ясно, будто ты сейчас рядом."
+						aria-label="Первая звезда"
+					>
+						✦
+					</button>
+					<button
+						class="firefly f2"
+						data-message="Мне дороги не только большие события. Я люблю наши самые обычные дни — потому что они наши."
+						aria-label="Вторая звезда"
+					>
+						✦
+					</button>
+					<button
+						class="firefly f3"
+						data-message="Ты — человек, к которому мне хочется возвращаться. И место, которое я называю домом."
+						aria-label="Третья звезда"
+					>
+						✦
+					</button>
+					<div class="path"></div>
+				</div>
+				<p class="counter" id="starCount">Найдено огоньков: 0 из 3</p>
+				<div class="message" id="forestMessage" aria-live="polite">
+					Поищи мерцающие звёзды среди деревьев.
+				</div>
+				<button class="primary" id="toCottage" disabled>
+					Идём дальше <span>→</span>
+				</button>
+			</section>
+
+			<section class="scene" id="cottage">
+				<div class="chapter">ГЛАВА II · ДОМ ВОСПОМИНАНИЙ</div>
+				<h2>Здесь живут наши моменты</h2>
+				<p>
+					За деревьями нашёлся маленький дом. В нём три вещи, которые
+					хранят тепло: фотографии, музыка и одна загадка.
+				</p>
+				<div class="keepsakes">
+					<button class="keepsake" id="albumBtn">
+						<span class="keepsake-icon">▧</span><b>Фотоальбом</b
+						><small>Открыть наши моменты</small>
+					</button>
+					<button class="keepsake" id="musicBtn">
+						<span class="keepsake-icon">♫</span
+						><b>Музыкальная шкатулка</b
+						><small>Послушать нашу мелодию</small>
+					</button>
+					<button class="keepsake" id="boxBtn">
+						<span class="keepsake-icon">✧</span
+						><b>Подарочная коробка</b
+						><small>Разгадать послание</small>
+					</button>
+				</div>
+				<div class="message" id="cottageMessage">
+					Каждый предмет можно открыть. Начни с того, который тебе
+					ближе.
+				</div>
+				<div class="photo-strip hidden" id="photoStrip">
+					<div class="photo-placeholder">
+						Здесь будет<br />ваша фотография 1
+					</div>
+					<div class="photo-placeholder">
+						Здесь будет<br />ваша фотография 2
+					</div>
+					<div class="photo-placeholder">
+						Здесь будет<br />ваша фотография 3
+					</div>
+				</div>
+				<div class="puzzle hidden" id="puzzle">
+					<label for="puzzleAnswer"
+						>Какое слово лучше всего описывает то, что я чувствую,
+						когда думаю о нас?</label
+					>
+					<input
+						id="puzzleAnswer"
+						type="text"
+						placeholder="Напиши свой ответ"
+					/>
+					<button class="secondary" id="checkPuzzle">
+						Проверить
+					</button>
+				</div>
+				<button class="primary" id="toStars" disabled>
+					Продолжить путешествие <span>→</span>
+				</button>
+			</section>
+
+			<section class="scene" id="stars">
+				<div class="chapter">ГЛАВА III · ЗВЁЗДНАЯ ДОРОГА</div>
+				<h2>Соберём наше созвездие</h2>
+				<p>
+					Говорят, у каждой звезды есть своё имя. Нажми на три звезды,
+					чтобы прочитать, что я особенно ценю в тебе.
+				</p>
+				<div class="sky">
+					<button
+						class="sky-star s1"
+						data-message="Твоя доброта — не громкая, но её хватает, чтобы делать мир вокруг лучше."
+					>
+						✦
+					</button>
+					<button
+						class="sky-star s2"
+						data-message="Твой характер, твои смешные слова и маленькие привычки — всё это бесконечно моё любимое."
+					>
+						✦
+					</button>
+					<button
+						class="sky-star s3"
+						data-message="Спасибо, что ты есть в моей жизни. Я не хочу привыкать к этому чуду."
+					>
+						✦
+					</button>
+					<div class="constellation hidden" id="constellation">
+						✦ ─ ✧ ─ ✦
+					</div>
+				</div>
+				<p class="counter" id="skyCount">Зажжено звёзд: 0 из 3</p>
+				<div class="message" id="skyMessage">
+					Пусть каждая найденная звезда напомнит тебе, как много ты
+					для меня значишь.
+				</div>
+				<button class="primary" id="toDoor" disabled>
+					К последней двери <span>→</span>
+				</button>
+			</section>
+
+			<section class="scene" id="door">
+				<div class="chapter">ГЛАВА IV · ДВЕРЬ МЕЖДУ МИРАМИ</div>
+				<h2>Остался один шаг</h2>
+				<p>
+					На двери три символа. Они напоминают о том, что мы уже нашли
+					по дороге.
+				</p>
+				<div class="door-art">
+					<div class="door-knob"></div>
+					<div class="door-rune">✦<br />♥<br />♫</div>
+				</div>
+				<div class="puzzle">
+					<label for="doorAnswer"
+						>Сколько огоньков мы зажгли в лесу?</label
+					>
+					<input
+						id="doorAnswer"
+						type="number"
+						inputmode="numeric"
+						placeholder="Число"
+					/>
+					<button class="secondary" id="openDoor">
+						Открыть дверь
+					</button>
+				</div>
+				<div class="message" id="doorMessage">
+					За этой дверью тебя ждёт то, ради чего я всё это затеял.
+				</div>
+				<button class="primary" id="toLetter" disabled>
+					Открыть последнюю страницу <span>→</span>
+				</button>
+			</section>
+
+			<section class="scene finale" id="letter">
+				<div class="chapter">ПОСЛЕДНЯЯ ГЛАВА · ДЛЯ ТЕБЯ</div>
+				<div class="finale-star">✧</div>
+				<h2>Моя дорогая Луна…</h2>
+				<div class="letter-paper">
+					<p>
+						Если ты дошла до этой страницы, значит, мы вместе прошли
+						весь этот маленький путь.
+					</p>
+					<p>
+						Я хотел сделать для тебя что-то особенное, чтобы даже
+						через тысячи километров ты почувствовала: я думаю о
+						тебе, скучаю и очень тебя люблю.
+					</p>
+					<p>
+						Спасибо тебе за нашу жизнь, за тепло, за смех, за всё
+						хорошее, что мы создаём вместе. Я не знаю, каким будет
+						каждый день нового года, но знаю одно: я хочу встречать
+						их с тобой.
+					</p>
+					<p>
+						Пусть в новом году у тебя будет больше поводов
+						улыбаться, больше спокойствия, радости и исполнения
+						желаний. А я постараюсь делать всё, чтобы рядом со мной
+						тебе было хорошо.
+					</p>
+					<p>
+						С Новым годом, моя дорогая Луна. Расстояние — это всего
+						лишь расстояние. Ты всё равно рядом со мной, в каждом
+						важном месте моего сердца.
+					</p>
+					<p class="letter-sign">Твой ❤️</p>
+				</div>
+				<p class="final-line">
+					И пусть следующая наша новогодняя ночь будет уже рядом.
+				</p>
+				<button class="secondary" id="restart">
+					Перечитать сказку ↺
+				</button>
+			</section>
+		</main>
+
+		<audio
+			id="soundtrack"
+			src="assets/audio/soundtrack.mp3"
+			loop
+			preload="none"
+		></audio>
+		<script src="app.js"></script>
+	</body>
+</html>
