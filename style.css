@@ -15,3 +15,12 @@ button{font-family:inherit;cursor:pointer}.primary,.secondary{border-radius:30px
 .door-art{position:relative;width:150px;height:210px;margin:12px auto 18px;border:5px solid #8e704c;border-bottom:0;border-radius:75px 75px 0 0;background:linear-gradient(90deg,#3b2b2b,#725039 48%,#34252a);box-shadow:0 0 30px #e9c98720,inset 0 0 0 5px #1d2537}.door-rune{position:absolute;inset:35px 0 0;text-align:center;color:#e8c987;font-size:24px;line-height:1.8}.door-knob{position:absolute;right:15px;top:115px;width:8px;height:8px;border-radius:50%;background:#e8c987}
 .finale-star{font-size:48px;color:var(--gold);text-shadow:0 0 25px #e8c987}.letter-paper{width:100%;max-width:510px;margin:14px 0;padding:24px 20px;text-align:left;background:#e9dfc8;color:#40382f;border-radius:3px;box-shadow:0 12px 35px #0005;transform:rotate(.4deg)}.letter-paper p{color:#40382f;font-family:"Cormorant Garamond",Georgia,serif;font-size:19px;line-height:1.55;margin:0 0 14px}.letter-paper .letter-sign{text-align:right;font-size:24px;font-style:italic;margin:22px 0 0}.final-line{font-family:"Cormorant Garamond",Georgia,serif;font-size:21px!important;color:var(--gold)!important}
 @media(min-width:600px){.scene{min-height:680px}.forest-art,.sky{height:270px}.keepsakes{max-width:520px}}@media(max-width:390px){.sound-button span{display:none}.keepsakes{gap:5px}.keepsake{padding:12px 4px}.keepsake b{font-size:15px}.keepsake small{font-size:8px}}
+.photo-image {
+    flex: 0 0 140px;
+    width: 140px;
+    height: 170px;
+    object-fit: cover;
+    border: 1px solid #c9ad72;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px #0005;
+}
