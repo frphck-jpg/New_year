@@ -51,8 +51,21 @@ function keep(id, message) {
   markProgress();
 }
 $("albumBtn").addEventListener("click", () => {
-  $("photoStrip").classList.toggle("hidden");
-  keep("album", "Здесь появятся наши фотографии. Каждая из них — маленькая история, которую я храню.");
+  const album = $("photoStrip");
+  album.classList.toggle("hidden");
+
+  album.querySelectorAll("img").forEach(img => {
+    img.onerror = () => {
+      img.alt = "Не удалось загрузить фотографию";
+      img.style.border = "2px solid #e8c987";
+    };
+
+    img.onclick = () => {
+      window.open(img.src, "_blank");
+    };
+  });
+
+  keep("album", "Здесь живут наши фотографии. Каждая из них — маленькая история, которую я храню.");
 });
 $("musicBtn").addEventListener("click", () => {
   toggleMusic();
