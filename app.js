@@ -125,11 +125,15 @@ $("boxBtn").addEventListener("click", () => {
 });
 $("checkPuzzle").addEventListener("click", () => {
   const answer = $("puzzleAnswer").value.trim().toLowerCase();
-  if (answer.length < 2) {
-    $("cottageMessage").textContent = "Подумай о слове, которое объединяет нас. Можно ответить своими словами.";
+
+  if (answer !== "любовь") {
+    $("cottageMessage").textContent =
+      "Не совсем ❤️ Подумай ещё. Какое слово лучше всего описывает нас?";
     return;
   }
-  keep("box", "Вот именно. Для меня главное — то, что есть мы. И я очень берегу это.");
+
+  keep("box", "Да. Любовь. Именно это слово объединяет всё, что у нас есть. И я очень берегу её.");
+
   $("puzzle").classList.add("hidden");
 });
 $("toStars").addEventListener("click", () => show("stars"));
