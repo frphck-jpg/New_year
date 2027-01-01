@@ -21,7 +21,7 @@ button{font-family:inherit;cursor:pointer}.primary,.secondary{border-radius:30px
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-}.pine{position:absolute;color:#0b1c2a;text-shadow:0 2px 0 #314d4d;font-size:120px;line-height:1}.pine-a{left:4%;bottom:35px}.pine-b{right:4%;bottom:30px;font-size:150px}.pine-c{left:37%;bottom:35px;font-size:90px;opacity:.8}.firefly,.sky-star{position:absolute;border:0;background:transparent;color:#ffe7a4;text-shadow:0 0 8px #ffe2a0,0 0 22px #ffc45d;font-size:30px;animation:twinkle 1.8s ease-in-out infinite alternate}.firefly:active,.sky-star:active{transform:scale(1.4)}.f1{left:22%;top:30%}.f2{left:53%;top:20%;animation-delay:.5s}.f3{right:18%;top:43%;animation-delay:1s}.path{position:absolute;bottom:-45px;left:40%;width:20%;height:120px;background:#d6d4c7;filter:blur(15px);transform:rotate(-8deg)}@keyframes twinkle{from{opacity:.55}to{opacity:1;filter:drop-shadow(0 0 12px #ffe5a0)}}
+}.firefly,.sky-star{position:absolute;border:0;background:transparent;color:#ffe7a4;text-shadow:0 0 8px #ffe2a0,0 0 22px #ffc45d;font-size:30px;animation:twinkle 1.8s ease-in-out infinite alternate}.firefly:active,.sky-star:active{transform:scale(1.4)}.f1{left:22%;top:30%}.f2{left:53%;top:20%;animation-delay:.5s}.f3{right:18%;top:43%;animation-delay:1s}.path{position:absolute;bottom:-45px;left:40%;width:20%;height:120px;background:#d6d4c7;filter:blur(15px);transform:rotate(-8deg)}@keyframes twinkle{from{opacity:.55}to{opacity:1;filter:drop-shadow(0 0 12px #ffe5a0)}}
 .counter{color:var(--gold)!important;font-size:12px!important}.message{width:100%;max-width:500px;min-height:52px;margin:8px auto;padding:13px 15px;border:1px solid var(--line);border-radius:10px;background:#ffffff07;color:#e9dfca;font-family:"Cormorant Garamond",Georgia,serif;font-size:18px;line-height:1.45}
 .keepsakes{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;width:100%;margin:18px 0}.keepsake{min-width:0;padding:16px 7px;border:1px solid var(--line);border-radius:12px;background:#ffffff08;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:8px}.keepsake-icon{font-size:30px;color:var(--gold)}.keepsake b{font-family:"Cormorant Garamond",Georgia,serif;font-size:17px;font-weight:600}.keepsake small{font-size:9px;color:var(--muted);line-height:1.4}.photo-strip{display:flex;gap:8px;width:100%;overflow:auto;padding:8px 0}.photo-placeholder{flex:0 0 110px;height:130px;border:1px dashed #c9ad72;border-radius:8px;display:grid;place-items:center;padding:8px;color:#c9ad72;font-family:"Cormorant Garamond",Georgia,serif;font-size:15px;background:linear-gradient(145deg,#6e7180,#28354a)}.hidden{display:none!important}.puzzle{width:100%;max-width:440px;margin:12px auto;padding:14px;border:1px solid var(--line);border-radius:10px;background:#ffffff07}.puzzle label{display:block;color:#e9dfca;font-family:"Cormorant Garamond",Georgia,serif;font-size:18px;line-height:1.4;margin-bottom:10px}.puzzle input{width:100%;padding:12px;border:1px solid #ffffff25;border-radius:8px;background:#0d1729;color:white;font:inherit;outline:none}.puzzle input:focus{border-color:var(--gold)}
 .sky{position:relative;width:100%;height:230px;margin:12px 0;border-radius:12px;background:radial-gradient(ellipse at 50% 55%,#263d63,#101b31 75%);overflow:hidden}.sky-star{font-size:34px}.s1{left:20%;top:28%}.s2{left:49%;top:14%;animation-delay:.6s}.s3{right:17%;top:46%;animation-delay:1s}.constellation{position:absolute;bottom:35px;left:0;right:0;color:#ffe7a4;font-size:27px;text-shadow:0 0 12px #ffe7a4;letter-spacing:8px}
@@ -216,13 +216,4 @@ button{font-family:inherit;cursor:pointer}.primary,.secondary{border-radius:30px
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-}
-.pine {
-    display: none;
-}
-.forest-art .pine,
-.forest-art .pine-a,
-.forest-art .pine-b,
-.forest-art .pine-c {
-    display: none !important;
 }
