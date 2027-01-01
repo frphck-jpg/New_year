@@ -24,3 +24,173 @@ button{font-family:inherit;cursor:pointer}.primary,.secondary{border-radius:30px
     border-radius: 8px;
     box-shadow: 0 5px 15px #0005;
 }
+/* ===== ВОЛШЕБНЫЙ ФОТОАЛЬБОМ ===== */
+
+.album-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(8, 12, 20, 0.96);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+}
+
+.album-overlay.hidden,
+.album-pages.hidden,
+.album-controls.hidden {
+    display: none !important;
+}
+
+.album-book {
+    position: relative;
+    width: 100%;
+    max-width: 700px;
+    perspective: 1200px;
+}
+
+.album-close {
+    position: absolute;
+    top: -45px;
+    right: 0;
+    background: transparent;
+    color: #e8d3a0;
+    border: 0;
+    font-size: 25px;
+    z-index: 10;
+}
+
+.album-cover {
+    min-height: 430px;
+    background: linear-gradient(135deg, #54202c, #2b101b);
+    border: 5px solid #a77b42;
+    border-radius: 12px 22px 22px 12px;
+    box-shadow: 12px 15px 35px #0009;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #e8d3a0;
+    text-align: center;
+    transition: transform 0.8s ease, opacity 0.8s ease;
+}
+
+.album-cover-inner {
+    border: 1px solid #c9a765;
+    padding: 35px 20px;
+    width: 80%;
+}
+
+.album-cover h2 {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    margin: 20px 0;
+}
+
+.album-cover p {
+    font-style: italic;
+}
+
+.album-cover button,
+.album-controls button {
+    background: #d7b875;
+    color: #351c20;
+    border: 0;
+    border-radius: 20px;
+    padding: 12px 20px;
+    margin-top: 25px;
+    font-weight: bold;
+}
+
+.album-pages {
+    display: flex;
+    background: #d9c49b;
+    border: 5px solid #9a7040;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px #0009;
+    transform-origin: center;
+    animation: albumOpen 0.7s ease;
+}
+
+.album-page {
+    width: 50%;
+    min-width: 0;
+    min-height: 350px;
+    padding: 15px;
+    background: linear-gradient(100deg, #f3e7c9, #dfcda8);
+    color: #493521;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.album-page + .album-page {
+    border-left: 2px solid #b49b70;
+    box-shadow: inset 8px 0 12px #0002;
+}
+
+.album-page img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    border: 7px solid #fff9e9;
+    box-shadow: 0 4px 12px #0004;
+    box-sizing: border-box;
+}
+
+.album-page p {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 14px;
+    margin-top: 15px;
+}
+
+.album-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #e8d3a0;
+    gap: 10px;
+}
+
+.album-controls button {
+    margin-top: 15px;
+}
+
+@keyframes albumOpen {
+    from {
+        opacity: 0;
+        transform: rotateY(-12deg) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: rotateY(0) scale(1);
+    }
+}
+
+@media (max-width: 480px) {
+    .album-cover {
+        min-height: 380px;
+    }
+
+    .album-page {
+        min-height: 280px;
+        padding: 9px;
+    }
+
+    .album-page img {
+        height: 170px;
+        border-width: 4px;
+    }
+
+    .album-page p {
+        font-size: 12px;
+    }
+
+    .album-controls button {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+}
