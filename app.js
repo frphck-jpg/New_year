@@ -50,22 +50,70 @@ function keep(id, message) {
   if (state.keepsakes.size >= 3) $("toStars").disabled = false;
   markProgress();
 }
+const albumPhotos = [
+  ["photo1.JPG", "photo2.JPG"],
+  ["photo3.JPG", "photo4.JPG"],
+  ["photo5.JPG", null]
+];
+
+let albumCurrentPage = 0;
+
+function showAlbumPage() {
+  const left = $("albumPhotoLeft");
+  const right = $("albumPhotoRight");
+
+  left.src = "assets/photos/" + albumPhotos[albumCurrentPage][0];
+
+  if (albumPhotos[albumCurrentPage][1]) {
+    right.style.display = "block";
+    right.src = "assets/photos/" + albumPhotos[albumCurrentPage][1];
+    $("albumCaptionRight").textContent = "Мгновения, которые хочется хранить ❤️";
+  } else {
+    right.style.display = "none";
+    $("albumCaptionRight").textContent = "И это только начало нашей истории...";
+  }
+
+  $("albumCaptionLeft").textContent =
+    albumCurrentPage === 2 ? "И ещё столько всего впереди..." : "Маленькая часть нашей большой истории ❤️";
+
+  $("albumPageNumber").textContent = `${albumCurrentPage + 1} / 3`;
+
+  $("prevPage").disabled = albumCurrentPage === 0;
+  $("nextPage").disabled = albumCurrentPage === 2;
+}
+
 $("albumBtn").addEventListener("click", () => {
-  const album = $("photoStrip");
-  album.classList.toggle("hidden");
-
-  album.querySelectorAll("img").forEach(img => {
-    img.onerror = () => {
-      img.alt = "Не удалось загрузить фотографию";
-      img.style.border = "2px solid #e8c987";
-    };
-
-    img.onclick = () => {
-      window.open(img.src, "_blank");
-    };
-  });
-
+  $("photoStrip").classList.remove("hidden");
+  $("albumCover").classList.remove("hidden");
+  $("albumPages").classList.add("hidden");
+  $("albumControls").classList.add("hidden");
   keep("album", "Здесь живут наши фотографии. Каждая из них — маленькая история, которую я храню.");
+});
+
+$("openAlbum").addEventListener("click", () => {
+  $("albumCover").classList.add("hidden");
+  $("albumPages").classList.remove("hidden");
+  $("albumControls").classList.remove("hidden");
+  albumCurrentPage = 0;
+  showAlbumPage();
+});
+
+$("nextPage").addEventListener("click", () => {
+  if (albumCurrentPage < 2) {
+    albumCurrentPage++;
+    showAlbumPage();
+  }
+});
+
+$("prevPage").addEventListener("click", () => {
+  if (albumCurrentPage > 0) {
+    albumCurrentPage--;
+    showAlbumPage();
+  }
+});
+
+$("albumClose").addEventListener("click", () => {
+  $("photoStrip").classList.add("hidden");
 });
 $("musicBtn").addEventListener("click", () => {
   toggleMusic();
