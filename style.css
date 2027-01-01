@@ -218,11 +218,20 @@ button{font-family:inherit;cursor:pointer}.primary,.secondary{border-radius:30px
     background-repeat: no-repeat;
 }
 /* ЗВЁЗДНОЕ НЕБО — ГЛАВА III */
-.sky {
+/* ЗВЁЗДНОЕ НЕБО — ГЛАВА III */
+#stars {
     background-image:
-        linear-gradient(rgba(5, 10, 25, 0.08), rgba(5, 10, 25, 0.15)),
+        linear-gradient(
+            rgba(5, 10, 25, 0.25),
+            rgba(5, 10, 25, 0.35)
+        ),
         url("assets/photos/starry-sky.PNG");
     background-size: cover;
-    background-position: center 45%;
+    background-position: center;
     background-repeat: no-repeat;
+}
+
+#stars .sky {
+    background: transparent;
+    height: 300px;
 }
