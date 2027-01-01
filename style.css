@@ -145,6 +145,7 @@ button{font-family:inherit;cursor:pointer}.primary,.secondary{border-radius:30px
     font-style: italic;
     font-size: 14px;
     margin-top: 15px;
+    color: #493521;
 }
 
 .album-controls {
